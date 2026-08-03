@@ -1,35 +1,69 @@
 <?php
+
 class Persona
 {
     private $nombre;
+    private $apellido;
     private $edad;
     private $documento;
     private $ciudad;
     private $profesion;
 
-    // Constructor
-    public function __construct($nombre, $edad, $documento, $ciudad, $profesion)
+    // SET NOMBRE
+    public function setNombre($nombre)
     {
-        $this->nombre = $nombre;
-        $this->edad = $edad;
-        $this->documento = $documento;
-        $this->ciudad = $ciudad;
-        $this->profesion = $profesion;
+        if (is_string($nombre) && trim($nombre) !== "") {
+            $this->nombre = $nombre;
+        }
     }
 
-        public function setDatos($nombre, $edad, $documento, $ciudad, $profesion)
+    // SET APELLIDO
+    public function setApellido($apellido)
     {
-        $this->nombre = $nombre;
-        $this->edad = $edad;
-        $this->documento = $documento;
-        $this->ciudad = $ciudad;
-        $this->profesion = $profesion;
+        if (is_string($apellido) && trim($apellido) !== "") {
+            $this->apellido = $apellido;
+        }
     }
 
+    // SET EDAD
+    public function setEdad($edad)
+    {
+        if (is_int($edad) && $edad >= 0 && $edad <= 120) {
+            $this->edad = $edad;
+        }
+    }
+
+    // SET DOCUMENTO
+    public function setDocumento($documento)
+    {
+        if (is_string($documento) && trim($documento) !== "") {
+            $this->documento = $documento;
+        }
+    }
+
+    // SET CIUDAD
+    public function setCiudad($ciudad)
+    {
+        if (is_string($ciudad) && trim($ciudad) !== "") {
+            $this->ciudad = $ciudad;
+        }
+    }
+
+    // SET PROFESION
+    public function setProfesion($profesion)
+    {
+        if (is_string($profesion) && trim($profesion) !== "") {
+            $this->profesion = $profesion;
+        }
+    }
+
+    // MÉTODO SALUDAR
     public function saludar()
     {
-        echo "Hola, soy " . $this->nombre . 
-             ", tengo " . $this->edad . " años y soy " . 
-             $this->profesion . ".";
+        echo "Hola, mi nombre es " . $this->nombre .
+             " " . $this->apellido .
+             ", tengo " . $this->edad .
+             " años, vivo en " . $this->ciudad .
+             " y soy " . $this->profesion . ".";
     }
 }

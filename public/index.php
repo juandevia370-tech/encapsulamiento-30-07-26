@@ -1,6 +1,6 @@
 <?php
 
-require_once "personas.php";
+require_once "../class/personas.php";
 
 
 $persona1 = new Persona(
